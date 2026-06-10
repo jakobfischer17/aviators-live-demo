@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Flight Number Generator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --sky-top: #8fd3ff;
+      --sky-bottom: #dff6ff;
+      --card: rgba(255, 255, 255, 0.88);
+      --text: #0f2940;
+      --accent: #0b6dd8;
+      --accent-hover: #0855a7;
+      --shadow: rgba(15, 41, 64, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
+      color: var(--text);
+    }
+
+    main {
+      width: min(90vw, 32rem);
+      padding: 2.5rem;
+      border-radius: 1.5rem;
+      background: var(--card);
+      text-align: center;
+      box-shadow: 0 1.25rem 2.5rem var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+
+    .plane {
+      font-size: 3rem;
+      margin: 0 0 0.5rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+    }
+
+    p {
+      margin: 0.75rem 0 0;
+      line-height: 1.5;
+    }
+
+    .flight-number {
+      margin: 2rem 0 1.5rem;
+      padding: 1.25rem;
+      border-radius: 1rem;
+      background: rgba(11, 109, 216, 0.1);
+      font-size: clamp(2rem, 7vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 0.95rem 1.5rem;
+      font: inherit;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      cursor: pointer;
+      transition: transform 120ms ease, background-color 120ms ease;
+    }
+
+    button:hover,
+    button:focus-visible {
+      background: var(--accent-hover);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .hint {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="plane" aria-hidden="true">✈️</div>
+    <h1>Flight Number Generator</h1>
+    <p>Click once for a fresh, plausible flight code ready for takeoff.</p>
+    <div class="flight-number" id="flight-number" aria-live="polite">LH 4291</div>
+    <button type="button" id="generate-button">Generate flight number</button>
+    <p class="hint">Self-contained, no dependencies, no network calls.</p>
+  </main>
+
+  <script>
+    const airlineCodes = ["AC", "AF", "BA", "DL", "EK", "IB", "KL", "LH", "NZ", "QF", "SQ", "UA"];
+    const flightNumberElement = document.getElementById("flight-number");
+    const generateButton = document.getElementById("generate-button");
+
+    function pickRandom(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function randomFlightDigits() {
+      return String(Math.floor(Math.random() * 10000)).padStart(4, "0");
+    }
+
+    function generateFlightNumber() {
+      flightNumberElement.textContent = pickRandom(airlineCodes) + " " + randomFlightDigits();
+    }
+
+    generateButton.addEventListener("click", generateFlightNumber);
+    generateFlightNumber();
+  </script>
+</body>
+</html>
